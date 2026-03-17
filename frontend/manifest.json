@@ -1,0 +1,62 @@
+{
+  "manifest_version": 3,
+  "name": "ScamShield",
+  "version": "1.0.0",
+  "description": "Detects internship scams in real time before you apply",
+
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "config.js",
+        "utils/hash.js",
+        "utils/sanitize.js",
+        "utils/normalize.js",
+        "utils/storage.js",
+        "overlay/panel.js",
+        "overlay/toast.js",
+        "overlay/blocker.js",
+        "content/extractor.js",
+        "content/observer.js",
+        "content/interceptor.js",
+        "content/page-injector.js",
+        "content/index.js"
+      ],
+      "css": ["overlay/overlay.css"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16":  "assets/icons/16.png",
+      "48":  "assets/icons/48.png",
+      "128": "assets/icons/128.png"
+    }
+  },
+
+  "web_accessible_resources": [
+    {
+      "resources": ["overlay/overlay.css"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+
+  "icons": {
+    "16":  "assets/icons/16.png",
+    "48":  "assets/icons/48.png",
+    "128": "assets/icons/128.png"
+  }
+}
